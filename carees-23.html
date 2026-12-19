@@ -340,11 +340,11 @@ button,input{font:inherit;color:inherit}
 
 <script>
 /* ============================================================
-   次回開催（スプレッドシートから最新を読み込む）
+   過去回（開催当日の記録を固定表示）
    ============================================================ */
 
 /* 1. データの取得先（次回開催のページだけ使います。過去回は空 "" のまま） */
-const API_URL = "https://script.google.com/macros/s/AKfycbx45u7gKnQx88MPj7satUzE1KAsygJe-fKCys51ynZ4zFDzS8vFKnFrxo8XxPuBnmS1og/exec";
+const API_URL = "";
 
 /* 2. このページのイベント情報（index.html の EVENTS と揃えてください）
       sub    : Vol番号の下に出す1行（例：20th Anniversary）。無ければ ""
@@ -368,7 +368,608 @@ const SITE_TITLE = "EVENT GUIDE";
 /* 3. 過去回の記録（タイムテーブル・出番表）
       ここに書いた内容は固定され、スプレッドシートを書き換えても変わりません。
       記録が無い回は null にすると、タイムテーブル欄ごと非表示になります。 */
-const ARCHIVE = null;
+const ARCHIVE = {
+ "blocks": [
+  {
+   "block_id": "b01",
+   "start": "10:00",
+   "end": "",
+   "title": "スタッフ集合",
+   "show": "staff"
+  },
+  {
+   "block_id": "b02",
+   "start": "10:00",
+   "end": "",
+   "title": "リハーサル参加希望チーム集合（受付）",
+   "show": "staff"
+  },
+  {
+   "block_id": "b03",
+   "start": "10:30",
+   "end": "12:50",
+   "title": "リハーサル（各チーム 1分30秒）",
+   "show": "staff"
+  },
+  {
+   "block_id": "b04",
+   "start": "12:50",
+   "end": "13:30",
+   "title": "ゲストリハーサル＆時間調整",
+   "show": "staff"
+  },
+  {
+   "block_id": "b05",
+   "start": "13:30",
+   "end": "14:00",
+   "title": "OPEN",
+   "show": "all"
+  },
+  {
+   "block_id": "b06",
+   "start": "14:00",
+   "end": "15:25",
+   "title": "第1部 SHOW CASE",
+   "show": "all"
+  },
+  {
+   "block_id": "b07",
+   "start": "15:25",
+   "end": "15:40",
+   "title": "DJ TIME",
+   "show": "all"
+  },
+  {
+   "block_id": "b08",
+   "start": "15:40",
+   "end": "17:05",
+   "title": "第2部 SHOW CASE",
+   "show": "all"
+  },
+  {
+   "block_id": "b09",
+   "start": "17:05",
+   "end": "18:00",
+   "title": "DJ TIME",
+   "show": "all"
+  },
+  {
+   "block_id": "b10",
+   "start": "18:00",
+   "end": "19:25",
+   "title": "第3部 SHOW CASE",
+   "show": "all"
+  },
+  {
+   "block_id": "b11",
+   "start": "19:25",
+   "end": "19:40",
+   "title": "DJ TIME",
+   "show": "all"
+  },
+  {
+   "block_id": "b12",
+   "start": "19:40",
+   "end": "21:10",
+   "title": "第4部 SHOW CASE",
+   "show": "all"
+  },
+  {
+   "block_id": "b13",
+   "start": "21:10",
+   "end": "22:00",
+   "title": "DJ TIME ＆ 撤収作業",
+   "show": "all"
+  },
+  {
+   "block_id": "b14",
+   "start": "22:00",
+   "end": "",
+   "title": "CLOSE",
+   "show": "all"
+  }
+ ],
+ "acts": [
+  {
+   "block_id": "b06",
+   "order": "1",
+   "name": "TAKA HOUSE Number",
+   "guest": ""
+  },
+  {
+   "block_id": "b06",
+   "order": "2",
+   "name": "ゆのは",
+   "guest": ""
+  },
+  {
+   "block_id": "b06",
+   "order": "3",
+   "name": "EMIミニキッズクラス",
+   "guest": ""
+  },
+  {
+   "block_id": "b06",
+   "order": "4",
+   "name": "ReALm",
+   "guest": ""
+  },
+  {
+   "block_id": "b06",
+   "order": "5",
+   "name": "K-69.",
+   "guest": ""
+  },
+  {
+   "block_id": "b06",
+   "order": "6",
+   "name": "みのるPOP&SOUL",
+   "guest": ""
+  },
+  {
+   "block_id": "b06",
+   "order": "7",
+   "name": "Lil.Feel",
+   "guest": ""
+  },
+  {
+   "block_id": "b06",
+   "order": "8",
+   "name": "EMIキッズHIPHOPクラス",
+   "guest": ""
+  },
+  {
+   "block_id": "b06",
+   "order": "9",
+   "name": "Daisy",
+   "guest": ""
+  },
+  {
+   "block_id": "b06",
+   "order": "10",
+   "name": "BLAST",
+   "guest": ""
+  },
+  {
+   "block_id": "b06",
+   "order": "11",
+   "name": "SHUMACK",
+   "guest": ""
+  },
+  {
+   "block_id": "b06",
+   "order": "12",
+   "name": "ke-ta Freestyle クラス",
+   "guest": ""
+  },
+  {
+   "block_id": "b06",
+   "order": "13",
+   "name": "ピムミー",
+   "guest": ""
+  },
+  {
+   "block_id": "b06",
+   "order": "14",
+   "name": "YUA 超入門クラス",
+   "guest": ""
+  },
+  {
+   "block_id": "b06",
+   "order": "15",
+   "name": "CHACCO  Number",
+   "guest": ""
+  },
+  {
+   "block_id": "b06",
+   "order": "16",
+   "name": "NANAHA",
+   "guest": ""
+  },
+  {
+   "block_id": "b06",
+   "order": "17",
+   "name": "So.Muse",
+   "guest": ""
+  },
+  {
+   "block_id": "b06",
+   "order": "18",
+   "name": "FJ☆Superぱるぷんてふぁいアー！",
+   "guest": ""
+  },
+  {
+   "block_id": "b06",
+   "order": "19",
+   "name": "H&N",
+   "guest": ""
+  },
+  {
+   "block_id": "b06",
+   "order": "20",
+   "name": "MAKI",
+   "guest": ""
+  },
+  {
+   "block_id": "b06",
+   "order": "21",
+   "name": "MayaCrew",
+   "guest": ""
+  },
+  {
+   "block_id": "b06",
+   "order": "22",
+   "name": "69.CRISIS",
+   "guest": "GUEST DANCER"
+  },
+  {
+   "block_id": "b08",
+   "order": "1",
+   "name": "ユウキ キッズ LOCKクラス",
+   "guest": ""
+  },
+  {
+   "block_id": "b08",
+   "order": "2",
+   "name": "Retro Girl",
+   "guest": ""
+  },
+  {
+   "block_id": "b08",
+   "order": "3",
+   "name": "Great Madams",
+   "guest": ""
+  },
+  {
+   "block_id": "b08",
+   "order": "4",
+   "name": "VD",
+   "guest": ""
+  },
+  {
+   "block_id": "b08",
+   "order": "5",
+   "name": "NIJO",
+   "guest": ""
+  },
+  {
+   "block_id": "b08",
+   "order": "6",
+   "name": "EMI ジュニアJAZZクラス",
+   "guest": ""
+  },
+  {
+   "block_id": "b08",
+   "order": "7",
+   "name": "NA3",
+   "guest": ""
+  },
+  {
+   "block_id": "b08",
+   "order": "8",
+   "name": "Y.N.S.",
+   "guest": ""
+  },
+  {
+   "block_id": "b08",
+   "order": "9",
+   "name": "八尾の瞳に恋シってるーす♡",
+   "guest": ""
+  },
+  {
+   "block_id": "b08",
+   "order": "10",
+   "name": "ユウキ ジュニアLOCKクラス",
+   "guest": ""
+  },
+  {
+   "block_id": "b08",
+   "order": "11",
+   "name": "Flare",
+   "guest": ""
+  },
+  {
+   "block_id": "b08",
+   "order": "12",
+   "name": "Y's.A",
+   "guest": ""
+  },
+  {
+   "block_id": "b08",
+   "order": "13",
+   "name": "MStarburst",
+   "guest": ""
+  },
+  {
+   "block_id": "b08",
+   "order": "14",
+   "name": "Chinese Lock",
+   "guest": ""
+  },
+  {
+   "block_id": "b08",
+   "order": "15",
+   "name": "伸's next",
+   "guest": ""
+  },
+  {
+   "block_id": "b08",
+   "order": "16",
+   "name": "男組",
+   "guest": ""
+  },
+  {
+   "block_id": "b08",
+   "order": "17",
+   "name": "AEOULS",
+   "guest": ""
+  },
+  {
+   "block_id": "b08",
+   "order": "18",
+   "name": "Poppin",
+   "guest": ""
+  },
+  {
+   "block_id": "b08",
+   "order": "19",
+   "name": "YUA",
+   "guest": ""
+  },
+  {
+   "block_id": "b08",
+   "order": "20",
+   "name": "鼓舞シャっすふぁいアー♡☆",
+   "guest": ""
+  },
+  {
+   "block_id": "b08",
+   "order": "21",
+   "name": "劇団コトナwithマダスファミリーs",
+   "guest": ""
+  },
+  {
+   "block_id": "b08",
+   "order": "22",
+   "name": "EMI ジュニアHIPHOP 中級クラス",
+   "guest": ""
+  },
+  {
+   "block_id": "b10",
+   "order": "1",
+   "name": "Aimer. Feel",
+   "guest": ""
+  },
+  {
+   "block_id": "b10",
+   "order": "2",
+   "name": "ジーン",
+   "guest": ""
+  },
+  {
+   "block_id": "b10",
+   "order": "3",
+   "name": "hot club",
+   "guest": ""
+  },
+  {
+   "block_id": "b10",
+   "order": "4",
+   "name": "Rei's",
+   "guest": ""
+  },
+  {
+   "block_id": "b10",
+   "order": "5",
+   "name": "LAGNAS",
+   "guest": ""
+  },
+  {
+   "block_id": "b10",
+   "order": "6",
+   "name": "SUMINODO",
+   "guest": ""
+  },
+  {
+   "block_id": "b10",
+   "order": "7",
+   "name": "らぶシャっす…す、スリラー Night！！",
+   "guest": ""
+  },
+  {
+   "block_id": "b10",
+   "order": "8",
+   "name": "わさビーフ",
+   "guest": ""
+  },
+  {
+   "block_id": "b10",
+   "order": "9",
+   "name": "mischievous",
+   "guest": ""
+  },
+  {
+   "block_id": "b10",
+   "order": "10",
+   "name": "依子",
+   "guest": ""
+  },
+  {
+   "block_id": "b10",
+   "order": "11",
+   "name": "million",
+   "guest": ""
+  },
+  {
+   "block_id": "b10",
+   "order": "12",
+   "name": "くわけん",
+   "guest": ""
+  },
+  {
+   "block_id": "b10",
+   "order": "13",
+   "name": "blueseye",
+   "guest": ""
+  },
+  {
+   "block_id": "b10",
+   "order": "14",
+   "name": "百花繚乱",
+   "guest": ""
+  },
+  {
+   "block_id": "b10",
+   "order": "15",
+   "name": "SISOJI+",
+   "guest": ""
+  },
+  {
+   "block_id": "b10",
+   "order": "16",
+   "name": "Glow Up",
+   "guest": ""
+  },
+  {
+   "block_id": "b10",
+   "order": "17",
+   "name": "HOME-AX",
+   "guest": ""
+  },
+  {
+   "block_id": "b10",
+   "order": "18",
+   "name": "vibrant  fromれいfamily",
+   "guest": ""
+  },
+  {
+   "block_id": "b10",
+   "order": "19",
+   "name": "カムロン",
+   "guest": ""
+  },
+  {
+   "block_id": "b10",
+   "order": "20",
+   "name": "サスケ＆eita",
+   "guest": "GUEST DANCER"
+  },
+  {
+   "block_id": "b10",
+   "order": "21",
+   "name": "NOIR ノワール ソロシアタージャズ ミッツン",
+   "guest": "GUEST DANCER"
+  },
+  {
+   "block_id": "b10",
+   "order": "22",
+   "name": "Gut Feelin' The Lovers",
+   "guest": "GUEST DANCER"
+  },
+  {
+   "block_id": "b12",
+   "order": "1",
+   "name": "きたむ〜ワンヤカンムリワシニナイン～",
+   "guest": ""
+  },
+  {
+   "block_id": "b12",
+   "order": "2",
+   "name": "VANDUE",
+   "guest": ""
+  },
+  {
+   "block_id": "b12",
+   "order": "3",
+   "name": "アバター",
+   "guest": ""
+  },
+  {
+   "block_id": "b12",
+   "order": "4",
+   "name": "CARMINE",
+   "guest": ""
+  },
+  {
+   "block_id": "b12",
+   "order": "5",
+   "name": "La vita  from れいfamily",
+   "guest": ""
+  },
+  {
+   "block_id": "b12",
+   "order": "6",
+   "name": "stay soul",
+   "guest": ""
+  },
+  {
+   "block_id": "b12",
+   "order": "7",
+   "name": "U&りょう",
+   "guest": ""
+  },
+  {
+   "block_id": "b12",
+   "order": "8",
+   "name": "MAM.",
+   "guest": ""
+  },
+  {
+   "block_id": "b12",
+   "order": "9",
+   "name": "Femme Fatale",
+   "guest": ""
+  },
+  {
+   "block_id": "b12",
+   "order": "10",
+   "name": "両手に華",
+   "guest": ""
+  },
+  {
+   "block_id": "b12",
+   "order": "11",
+   "name": "mischief",
+   "guest": ""
+  },
+  {
+   "block_id": "b12",
+   "order": "12",
+   "name": "近畿フリチャチャ愛好会",
+   "guest": ""
+  },
+  {
+   "block_id": "b12",
+   "order": "13",
+   "name": "出MASU。",
+   "guest": "GUEST DANCER"
+  },
+  {
+   "block_id": "b12",
+   "order": "14",
+   "name": "REIKO from mater tua",
+   "guest": "GUEST DANCER"
+  },
+  {
+   "block_id": "b12",
+   "order": "15",
+   "name": "Alabaster",
+   "guest": "GUEST DANCER"
+  },
+  {
+   "block_id": "b12",
+   "order": "16",
+   "name": "TOMOYA",
+   "guest": "GUEST DANCER"
+  },
+  {
+   "block_id": "b12",
+   "order": "17",
+   "name": "VALUE COMBO",
+   "guest": "GUEST DANCER"
+  }
+ ]
+};
 
 /* ============================================================
    ここから下は編集不要です。
